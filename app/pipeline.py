@@ -113,16 +113,20 @@ def run_pipeline(
 _DEC = "__DECIMAL__"
 
 
-def to_json(results: Iterable[DraftResult]) -> str:
-    """JSON with Decimals written as numbers that keep 2 decimals (e.g. 2191.00)."""
+def dumps_two_decimals(obj: Any, indent: int | None = 2) -> str:
+    """json.dumps, but Decimals are written as numbers that keep 2 decimals (e.g. 2191.00)."""
 
     def default(o):
         if isinstance(o, Decimal):
             return f"{_DEC}{o.quantize(Decimal('0.01'))}{_DEC}"
         raise TypeError(f"not JSON serializable: {type(o).__name__}")
 
-    text = json.dumps([r.to_dict() for r in results], indent=2, default=default)
+    text = json.dumps(obj, indent=indent, default=default)
     return re.sub(rf'"{_DEC}(-?\d+\.\d+){_DEC}"', r"\1", text)
+
+
+def to_json(results: Iterable[DraftResult]) -> str:
+    return dumps_two_decimals([r.to_dict() for r in results])
 
 
 def main(argv: list[str] | None = None) -> None:
