@@ -1,0 +1,10 @@
+{
+  "specialist_max_discount_pct": 15,
+  "manager_max_discount_pct": 25,
+  "manager_total_threshold": 25000,
+  "confidence_min": 0.85,
+  "stock_max_age_hours": 24,
+  "export_max_age_hours": 36,
+  "duplicate_window_hours": 24,
+  "current_time": "2026-10-12T09:30:00-05:00"
+}
