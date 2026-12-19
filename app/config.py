@@ -14,6 +14,12 @@ from dotenv import load_dotenv
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
+def _env(name: str, default: str) -> str:
+    """Environment value, or the default when the variable is unset or empty."""
+    value = os.getenv(name, "").strip()
+    return value or default
+
+
 def _path(value: str) -> Path:
     p = Path(value)
     return p if p.is_absolute() else PROJECT_ROOT / p
@@ -34,14 +40,14 @@ class Settings:
 def load_settings() -> Settings:
     load_dotenv(PROJECT_ROOT / ".env", override=False)
     return Settings(
-        reporting_db_path=_path(os.getenv("REPORTING_DB_PATH", "data/reporting_db")),
-        stock_api_url=os.getenv("STOCK_API_URL", "http://127.0.0.1:8080").rstrip("/"),
-        drafts_path=_path(os.getenv("DRAFTS_PATH", "data/draft_quotes.json")),
-        approval_rules_path=_path(os.getenv("APPROVAL_RULES_PATH", "config/approval_rules.json")),
-        database_path=_path(os.getenv("DATABASE_PATH", "quote_approvals.db")),
-        stock_api_timeout_seconds=float(os.getenv("STOCK_API_TIMEOUT_SECONDS", "2.0")),
-        stock_api_retries=int(os.getenv("STOCK_API_RETRIES", "3")),
-        stock_api_backoff_base_seconds=float(os.getenv("STOCK_API_BACKOFF_BASE_SECONDS", "0.5")),
+        reporting_db_path=_path(_env("REPORTING_DB_PATH", "data/reporting_db")),
+        stock_api_url=_env("STOCK_API_URL", "http://127.0.0.1:8080").rstrip("/"),
+        drafts_path=_path(_env("DRAFTS_PATH", "data/draft_quotes.json")),
+        approval_rules_path=_path(_env("APPROVAL_RULES_PATH", "config/approval_rules.json")),
+        database_path=_path(_env("DATABASE_PATH", "quote_approvals.db")),
+        stock_api_timeout_seconds=float(_env("STOCK_API_TIMEOUT_SECONDS", "2.0")),
+        stock_api_retries=int(_env("STOCK_API_RETRIES", "3")),
+        stock_api_backoff_base_seconds=float(_env("STOCK_API_BACKOFF_BASE_SECONDS", "0.5")),
     )
 
 
