@@ -93,3 +93,21 @@
 - user_prompt: "[pasted: full challenge brief - The Challenge, Sample Data, Tasks Parts 1-5, Deliverables 1-3 (outputs/routing_results.json format, tests, README headings), .chat-history/ and .env.example, How to submit, Acceptance Criteria, How You're Scored] please make sure we don't miss anything from here. Also make the remote, the one that we added here in the README, and we push it afterwards if everything's fine."
 - assistant_response_summary: "Checked the repo against the brief. Gaps fixed in README.md: Production rewritten around the 4 Part 4 points (deployment without SAP writes, monitoring incl. draft-to-approval time, changing rules without a release, two more weeks) with an updated Mermaid diagram (rules store, SAP only via nightly export); Reliability now covers a day-old export (within the 36h policy, unflagged), pricing data flags, production roles (SSO), double approvals (conditional update + 409) and lost quotes (transactional, idempotent save; queue + reconciliation in production); Approach states no quote reaches a customer without a person approving it. Validated outputs/routing_results.json against Deliverable 1 (order, keys, statuses, 2-dp numbers, flags, nulls): no problems. Masked .env values as *** in two earlier log entries (entries kept). Confirmed deliverable paths exist, .env ignored, 103 tests pass. Remote https://github.com/turnkeytitan/ridgeline-quote-approvals.git exists and is empty. Committing README.md, .env.example, app/config.py, .chat-history/, adding origin and pushing main."
 - files_affected: "README.md, .chat-history/log.md"
+
+---
+- timestamp: "2026-12-19T04:25:17Z"
+- user_prompt: "Okay, since we already on the recording, please give me the commands to run this for the final working demo."
+- assistant_response_summary: "Gave a step-by-step PowerShell demo script across three terminals: mock stock API (python data/mock_stock_api.py), fresh processing (delete quote_approvals.db, python -m app.pipeline, results table via ConvertFrom-Json | Format-Table), review API (uvicorn app.api:app) with curl.exe calls showing specialist-only approval (DQ-24101), manager flow with 403 then approve (DQ-24102), out-of-office backup U02 403 / U04 approve (DQ-24106), VP reject (DQ-24103), duplicate 409 (DQ-24110), 401 without header, 501 edit stub, audit rows via GET /quotes/DQ-24102; then python -m pytest and python scripts/run_reliability.py after stopping the mock on 8080. Verified the Format-Table command output. Noted the new log entry must be committed before zipping."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-19T04:37:11Z"
+- user_prompt: "[pasted PowerShell error: 'uvicorn' is not recognized as the name of a cmdlet...] fallaste"
+- assistant_response_summary: "Cause: the virtual environment was not activated in that terminal, so uvicorn (installed in .venv/Scripts/uvicorn.exe) was not on PATH. Gave commands that call the venv's Python directly so activation is not needed: .venv\\Scripts\\python -m uvicorn app.api:app (and the same prefix for the pipeline, pytest and the reliability script); activation alternative noted. Port 8000 confirmed free."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-19T04:40:12Z"
+- user_prompt: "Y ahora para el source code, ¿qué hago?"
+- assistant_response_summary: "Explained the source-code submission: commit and push the updated .chat-history/log.md, then build ridgeline-quote-approvals.zip with git archive from HEAD (tracked files only, so .env and quote_approvals.db are excluded) and upload it in the form next to the MP4 Drive link. Test-built the zip in the scratchpad: 44 files, includes README.md, .chat-history/log.md, outputs/routing_results.json, .env.example; no .env. Only uncommitted change was the chat log; main in sync with origin."
+- files_affected: "none"
