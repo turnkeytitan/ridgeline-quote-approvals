@@ -12,3 +12,7 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+
+# Pipeline outputs are committed
+!outputs/
+!outputs/**

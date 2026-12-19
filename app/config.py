@@ -25,6 +25,7 @@ class Settings:
     stock_api_url: str
     drafts_path: Path
     approval_rules_path: Path
+    database_path: Path = Path("quote_approvals.db")
     stock_api_timeout_seconds: float = 2.0
     stock_api_retries: int = 3
     stock_api_backoff_base_seconds: float = 0.5
@@ -37,6 +38,7 @@ def load_settings() -> Settings:
         stock_api_url=os.getenv("STOCK_API_URL", "http://127.0.0.1:8080").rstrip("/"),
         drafts_path=_path(os.getenv("DRAFTS_PATH", "data/draft_quotes.json")),
         approval_rules_path=_path(os.getenv("APPROVAL_RULES_PATH", "config/approval_rules.json")),
+        database_path=_path(os.getenv("DATABASE_PATH", "quote_approvals.db")),
         stock_api_timeout_seconds=float(os.getenv("STOCK_API_TIMEOUT_SECONDS", "2.0")),
         stock_api_retries=int(os.getenv("STOCK_API_RETRIES", "3")),
         stock_api_backoff_base_seconds=float(os.getenv("STOCK_API_BACKOFF_BASE_SECONDS", "0.5")),
